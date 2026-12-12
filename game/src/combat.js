@@ -235,6 +235,7 @@ function performMove(state, enemy, events) {
   if (move.dmg) {
     const hits = move.hits || 1;
     for (let h = 0; h < hits; h++) {
+      if (enemy.hp <= 0) break;
       if (state.player.hp <= 0) break;
       const dmg = attackDamage(move.dmg, enemy, state.player);
       hurtPlayer(state, dmg, events, 'attack');
@@ -243,7 +244,7 @@ function performMove(state, enemy, events) {
       }
       if (checkBattleEnd(state, events)) return;
     }
-    if (move.heal) healEnemy(state, enemy, move.heal, events);
+    if (move.heal && enemy.hp > 0) healEnemy(state, enemy, move.heal, events);
   }
   const p = state.player;
   if (move.weak) { p.weak += move.weak; events.push({ type: 'debuff', who: 'player', label: `${move.weak} Weak` }); }
